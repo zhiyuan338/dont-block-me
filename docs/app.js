@@ -1,6 +1,6 @@
-import {fields, generate, makePrompt, paragraphs, readHash, shareHash} from './text.js'
-import {library} from './presets.js'
-import {makeCard} from './card.js'
+'use strict'
+
+const {fields, generate, makePrompt, paragraphs, readHash, shareHash, library, makeCard} = globalThis.DontBlockMe
 
 const $ = selector => document.querySelector(selector)
 const article = $('article')
@@ -43,10 +43,7 @@ function renderMenu() {
     const button = document.createElement('button')
     button.className = 'choice'
     button.setAttribute('aria-pressed', item === preset)
-    const icon = document.createElement('span')
-    icon.textContent = item.icon
-    icon.setAttribute('aria-hidden', 'true')
-    button.append(icon, item.title)
+    button.textContent = item.title
     if (item === library[0]) {
       const badge = document.createElement('small')
       badge.textContent = '经典'
@@ -75,7 +72,7 @@ function renderArticle() {
   $('#reset').hidden = !changed
   if (changed) drafts.set(preset, values)
   else drafts.delete(preset)
-  $('#picker span').textContent = preset.icon + ' ' + preset.title
+  $('#picker span').textContent = preset.title
   article.replaceChildren()
   paragraphs.forEach((parts, i) => {
     const line = document.createElement(i ? 'p' : 'h3')
@@ -276,7 +273,7 @@ $('#prompt').onsubmit = event => {
 updatePrompt()
 
 $('#link').onclick = () => {
-  const url = new URL(location.href)
+  const url = location.protocol === 'file:' ? new URL('https://zhiyuan338.github.io/dont-block-me/') : new URL(location.href)
   url.hash = shareHash(preset, values)
   copy(url.href, '分享链接已复制')
 }

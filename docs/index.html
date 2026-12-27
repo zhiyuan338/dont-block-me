@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#cceeff">
-  <meta name="description" content="还没入学，隐形门槛先来了🥶 从港中深求职到花果山考编，抽个剧本，点词改写，复制或保存你的反串定型文。">
+  <meta name="description" content="还没入学，隐形门槛先来了。从港中深求职到花果山考编，抽个剧本，点词改写，复制或保存你的反串定型文。">
   <title>千万别把我拉黑呀！｜定型文生成器</title>
-  <link rel="icon" href="./ice.svg">
+  <link rel="icon">
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <!-- Deferred classic scripts also work when index.html is opened via file://. -->
+  <script defer src="./text.js"></script>
+  <script defer src="./presets.js"></script>
+  <script defer src="./card.js"></script>
+  <script defer src="./app.js"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -66,7 +70,32 @@
     <div class="hero">
       <img class="mail" src="./mail.svg" alt="">
       <h1><img class="title" src="./title.svg" alt="千万别把我拉黑呀！"><span>定型文生成器</span></h1>
-      <img class="ice" src="./ice.svg" alt="">
+      <svg class="ice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 52" width="232" height="208" shape-rendering="crispEdges">
+        <g fill="#142e58">
+          <!-- shivers -->
+          <path d="M4 13h2v3H4v4H2v-5h2ZM2 25h2v3h2v3H3v-2H2Zm52 0h2v4h-2v4h-2v-5h2ZM20 48h18v2H20Z"/>
+          <path d="M16 5h24v2h5v2h3v4h2v26h-2v4h-4v2h-4v2H16v-2h-5v-2H8v-4H6V13h2V9h3V7h5Z"/>
+        </g>
+        <path fill="#4da4fb" d="M16 7h24v2h5v2h2v3h1v24h-2v3h-4v2h-4v2H18v-2h-6v-2h-2v-3H8V14h2v-3h2V9h4Z"/>
+        <path fill="#93e8ff" d="M16 7h24v2h5v3h-3v3h-3v24h-2v2H13v-1h-2v-3H9V14h1v-3h2V9h4Z"/>
+        <path fill="#ccf9ff" d="M16 7h24v2h5v2h-3v2h-3v2H13v-2h-3v-2h2V9h4ZM11 17h25v2h2v5h-2v2h-3v3h-3v3h-3v3h-3v3h-9v-3h2v-3h3v-3h3v-3h3v-3h-4v2h-3v3h-3v2h-5Z"/>
+        <path fill="white" d="M16 7h20v2H19v2h-4v2h-5v-2h2V9h4Zm-5 9h21v2H15v2h-2v4h-2Zm23-1h4v2h-4Zm8 1h2v4h-2Z"/>
+        <path fill="#3080e3" d="M44 21h4v17h-2v3h-3v2h-5v-3h3v-3h3Zm-34 15h3v2h6v3h18v3H18v-1h-6v-2h-2Z"/>
+        <path fill="#1d3d6a" d="M13 23h3v-1h2v-2h2v4h-3v1h-4Zm15-3h2v2h2v1h3v2h-4v-1h-3Zm-13 6h5v5h-5Zm13 0h5v5h-5Zm-8 6h3v1h2v-1h3v2h-1v2h-2v-1h-2v1h-2v-2h-1Z"/>
+        <path fill="white" d="M15 26h2v2h-2Zm13 0h2v2h-2Z"/>
+        <path fill="#ff8fa6" d="M11 31h5v2h-5Zm21 0h5v2h-5Z"/>
+        <path fill="#367efb" d="M16 30h3v7h-1v2h-3v-3h1Zm13 0h3v7h1v2h-3v-2h-1Z"/>
+        <path fill="white" d="M17 31h1v4h-1Zm13 0h1v4h-1Z"/>
+        <!-- mits -->
+        <path fill="#142e58" d="M13 39h3v-2h6v2h2v-1h2v-1h6v2h3v5h-2v2h-6v-1h-2v-2h-2v2h-2v1h-6v-2h-2Z"/>
+        <path fill="#72ceff" d="M15 41h2v-2h4v2h1v2h-2v1h-5Zm12 0v-2h4v2h2v3h-5v-1h-2v-2Z"/>
+        <path fill="white" d="M17 39h4v2h-4Zm10 0h4v2h-4Z"/>
+        <!-- sweat drop -->
+        <path fill="#142e58" d="M48 1h3v4h2v3h2v3h1v6h-2v2h-2v1h-6v-2h-2v-2h-1v-5h1V8h2V5h2Z"/>
+        <path fill="#408dff" d="M49 5h1v3h2v2h1v2h1v4h-2v2h-5v-2h-2v-5h2V9h1V7h1Z"/>
+        <path fill="#7ee4ff" d="M49 5h1v3h2v2h1v3h-2v3h-6v-5h2V9h1V7h1Z"/>
+        <path fill="white" d="M47 11h2v3h-2Z"/>
+      </svg>
       <svg class="s1" aria-hidden="true"><use href="#star"/></svg>
       <svg class="s2" aria-hidden="true"><use href="#star"/></svg>
       <svg class="s3" aria-hidden="true"><use href="#star"/></svg>
@@ -122,7 +151,7 @@
       <button type="button" class="quiet" id="toggle-prompt" aria-expanded="false" aria-controls="prompt-text"><span>查看提示词</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
     </div>
     <div class="prompt-row">
-      <textarea id="topic" rows="2" aria-label="反串主题关键词" aria-describedby="prompt-help" placeholder="输入主题或关键词，回车换行&#10;比如女娲补天耽误我保研" required></textarea>
+      <textarea id="topic" rows="2" aria-label="反串主题关键词" aria-describedby="prompt-help" placeholder="输入主题" required></textarea>
       <button class="raised primary" id="copy-prompt"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>复制提示词</button>
     </div>
     <div id="prompt-text" hidden></div>

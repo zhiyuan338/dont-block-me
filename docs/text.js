@@ -22,6 +22,27 @@ export function generate(values) {
   return template.replace(/\[(\w+)\]/g, (_, key) => values[key])
 }
 
+export function makePrompt(topic) {
+  const subject = topic.trim()
+  if (!subject) return ''
+  return `请围绕以下主题，严格按文末模板写一篇中文反串文。
+
+【主题】
+${subject}
+
+【写法】
+用第一人称一本正经地求助。出了这么大的事，主角最担心的却是自己还没入场就少了好处。挑一个圈内人一看就懂的细节，写进想积累的经验或突然提高的要求里，最后落到主角那点小算盘上。让读者自己看出反讽。
+即使主题和学校无关，也要保留“入读”，可以虚构一所符合主题的学校。填词要能接上前后文，避免重复“经验”“要求”“门槛”等固定词。
+
+【格式】
+只替换模板中 11 种方括号占位符，填完所有位置，去掉方括号和字段名。同名占位符每次必须填入完全相同的文字，尤其是 [organization]、[group] 和 [identity]。
+其余文字、标点、空格和换行逐字保留。第一句独占一行，空一行后写完整的第二段，段内不换行。年份后保留一个半角空格和小写 fall，结尾严格保留“门槛🥶🥶🥶”。
+输出前对照模板逐字检查。只输出填好的两段纯文本，不加标题、解释、引号、额外表情或 Markdown。
+
+【原文模板】
+${template}`
+}
+
 // Only include overrides. The fragment stays in the browser when loading Pages.
 export function shareHash(preset, values) {
   const params = new URLSearchParams({id: preset.id})

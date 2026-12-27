@@ -1,4 +1,4 @@
-import {fields, generate, paragraphs, readHash, shareHash} from './text.js'
+import {fields, generate, makePrompt, paragraphs, readHash, shareHash} from './text.js'
 import {library} from './presets.js'
 import {makeCard} from './card.js'
 
@@ -7,7 +7,7 @@ const article = $('article')
 const query = $('#query')
 const picker = $('#picker')
 const editor = $('#editor')
-const form = $('form')
+const form = $('#editor form')
 const compact = matchMedia('(max-width: 880px)')
 const pageSize = 6
 const drafts = new Map()
@@ -251,6 +251,30 @@ async function copy(text, message) {
   }
 }
 $('#copy').onclick = () => copy(generate(values), '文案已复制')
+
+const topic = $('#topic')
+const promptText = $('#prompt-text')
+const togglePrompt = $('#toggle-prompt')
+
+function updatePrompt() {
+  const prompt = makePrompt(topic.value)
+  topic.setCustomValidity(prompt ? '' : '请先输入想反串的主题')
+  promptText.textContent = prompt || '输入主题后，这里会显示完整提示词。'
+}
+topic.oninput = updatePrompt
+togglePrompt.onclick = () => {
+  updatePrompt()
+  promptText.hidden = !promptText.hidden
+  togglePrompt.setAttribute('aria-expanded', !promptText.hidden)
+  togglePrompt.querySelector('span').textContent = promptText.hidden ? '查看提示词' : '收起提示词'
+}
+$('#prompt').onsubmit = event => {
+  event.preventDefault()
+  updatePrompt()
+  if (topic.reportValidity()) copy(promptText.textContent, '提示词已复制，粘贴给你的 AI 就好')
+}
+updatePrompt()
+
 $('#link').onclick = () => {
   const url = new URL(location.href)
   url.hash = shareHash(preset, values)

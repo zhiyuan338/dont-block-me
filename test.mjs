@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {library} from './docs/presets.js'
-import {fields, generate, paragraphs, readHash, shareHash, template} from './docs/text.js'
+import {fields, generate, makePrompt, paragraphs, readHash, shareHash, template} from './docs/text.js'
 
 const html = readFileSync(new URL('./docs/index.html', import.meta.url), 'utf8')
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])
@@ -11,6 +11,14 @@ for (const [, id] of html.matchAll(/<use href="#([^"]+)"/g)) assert.ok(ids.inclu
 const keys = Object.keys(fields)
 assert.equal(keys.length, 11)
 assert.equal(paragraphs.length, 2)
+assert.equal(makePrompt(' \n\t '), '')
+const topic = '女娲补天\n保研加分\n小马甲还没发 [group] $& <br>'
+const prompt = makePrompt('  ' + topic + '\n')
+assert.ok(prompt.includes('【主题】\n' + topic + '\n\n'))
+assert.ok(prompt.endsWith('【原文模板】\n' + template))
+assert.equal(prompt.split(template).length, 2)
+assert.match(prompt, /同名占位符每次必须填入完全相同的文字/)
+assert.equal(makePrompt('石猴考编'), prompt.replace(topic, '石猴考编'))
 assert.deepEqual([...new Set([...template.matchAll(/\[(\w+)\]/g)].map(m => m[1]))], keys)
 assert.equal(generate(library[0].values), `大厂千万别把港中深拉黑呀！
 
@@ -39,4 +47,4 @@ for (const preset of library) {
 for (const hash of ['', '#id=unknown', '#group=%0A', '#id=cuhksz&group=a%0Ab', '#ability=' + 'a'.repeat(61), '#__proto__=b']) {
   assert.deepEqual(readHash(hash, library), {preset:library[0], values:library[0].values})
 }
-console.log('通过 55 个剧本、11 个词条、重复替换和分享链接往返测试')
+console.log('通过 55 个剧本、11 个词条、重复替换、分享链接和多行主题提示词测试')

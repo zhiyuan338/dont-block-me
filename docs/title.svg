@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 157 24" fill-rule="evenodd" shape-rendering="crispEdges">
+  <defs>
+    <g id="name">
+      <!-- 千 万 别 把 我 -->
+      <path d="M10 0h4v2h-4v1H8v4h7v2H8v7H6V9H0V7h6V3H1V1h9Z"/>
+      <path transform="translate(18)" d="M0 1h15v2H7v3h7v8h-1v2H8v-2h4V8H7v2H6v2H5v1H4v1H3v1H2v1H0v-3h1v-1h1v-1h1V9h1V7h1V3H0Z"/>
+      <path transform="translate(36)" d="M0 0h9v7H5v1h4v7H8v1H5v-2h2v-4H5v2H4v2H3v1H2v1H0v-3h1v-1h1v-2H0V8h3V7H0ZM2 2v3h5V2Zm8 0h2v10h-2Zm3-2h2v15h-1v1h-4v-2h3Z"/>
+      <path transform="translate(54)" d="M2 0h2v3h1v2H4v2h1v2H4v6H3v1H0v-2h2v-4H0V8h2V5H0V3h2Zm4 1h9v9H8v4h6v-2h2v3h-1v1H7v-1H6Zm2 2v5h2V3Zm4 0v5h1V3Z"/>
+      <path transform="translate(73)" d="M5 0h2v2H5v3h3V0h2v5h6v2h-5v3h1V9h1V8h2v2h-1v1h-1v1h-1v1h1v1h1v-2h2v3h-1v1h-3v-1h-1v-1h-1v1H8v1H6v-2h1v-1h2v-1h1v-1H9V7H5v2h2v2H5v4H4v1H1v-2h2v-2H0v-2h3V7H0V5h3V3H0V1h5Zm7 0h2v1h1v1h1v2h-3V3h-1Z"/>
+      <!-- 拉 黑 -->
+      <g fill="#146bf5">
+        <path transform="translate(92)" d="M2 0h2v3h1v2H4v2h1v2H4v6H3v1H0v-2h2v-4H0V8h2V5H0V3h2Zm7 0h2v1h1v2h4v2H6V3h4V2H9Zm-3 6h2v2h1v3h1v2H7v-3H6Zm7 0h2v3h-1v3h-1v2h3v2H5v-2h6v-3h1V8h1Z"/>
+        <path transform="translate(111)" d="M1 0h13v8H9v1h5v1H9v1h6v2H0v-2h6v-1H1V9h5V8H1Zm2 2v4h3V5H5V3h1V2Zm6 0v1h1v2H9v1h3V2ZM1 14h2v2H0v-1h1Zm4 0h2v2H5Zm4 0h2v2H9Zm3 0h2v1h1v1h-3Z"/>
+      </g>
+      <!-- 呀 ！ -->
+      <path transform="translate(129)" d="M0 1h5v13H0Zm2 2v9h1V3Zm4-3h10v2h-2v5h2v2h-2v6h-1v1H9v-2h3v-4h-1v1h-1v1H9v1H8v1H6v-3h1v-1h1V9H6V6h1V3h2v3H8v1h4V2H6Z"/>
+      <path transform="translate(148)" d="M1 0h4v6H4v5H1V7H0V1h1ZM0 13h4v3H0Z"/>
+    </g>
+  </defs>
+  <g transform="translate(2 2)">
+    <use xlink:href="#name" y="1.6" fill="#15335e" stroke="#15335e" stroke-width="3"/>
+    <use xlink:href="#name" fill="white" stroke="white" stroke-width="3"/>
+    <use xlink:href="#name" fill="#162f55"/>
+  </g>
+</svg>

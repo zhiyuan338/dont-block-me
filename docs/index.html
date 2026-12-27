@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cceeff">
+  <meta name="description" content="还没入学，隐形门槛先来了🥶 从港中深求职到花果山考编，抽个剧本，点词改写，复制或保存你的反串定型文。">
+  <title>千万别把我拉黑呀！｜定型文生成器</title>
+  <link rel="icon" href="./ice.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="cloud" viewBox="0 0 76 26">
+    <path fill="#a9dafc" d="M0 20h5v-5h9v-5h6V6h6V2h14v4h6v5h10v4h9v4h7v3h4v4H0Z"/>
+    <path fill="#fff" d="M0 18h5v-5h9V8h6V4h6V0h14v4h6v5h10v4h9v4h7v3h4v3H0Z"/>
+    <path fill="#e7f6ff" d="M0 20h23v-3h12v-3h6v-4h5v4h10v3h9v3h7v2h4v1H0Z"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 13 15">
+    <path fill="#214271" d="M5 0h3v4h2v2h3v3h-3v2H8v4H5v-4H3V9H0V6h3V4h2Z"/>
+    <path fill="#ffdd49" d="M6 2h1v3h2v2h3v1H9v2H7v3H6v-3H4V8H1V7h3V5h2Z"/>
+  </symbol>
+  <symbol id="snow" viewBox="0 0 17 17">
+    <path fill="currentColor" d="M8 0h1v3h2V2h2v2h-2v1H9v3h3V6h1V4h2v2h-1v2h3v1h-3v2h1v2h-2v-2h-1V9H9v3h2v1h2v2h-2v-1H9v3H8v-3H6v1H4v-2h2v-1h2V9H5v2H4v2H2v-2h1V9H0V8h3V6H2V4h2v2h1v2h3V5H6V4H4V2h2v1h2Z"/>
+  </symbol>
+  <symbol id="folder" viewBox="0 0 20 18">
+    <path fill="currentColor" d="M0 1h8v1h2v1h8v2h2v12H0Z"/>
+    <path fill="#ffa935" d="M1.5 2.5h5V4h2v1h8v2h-15Z"/>
+    <path fill="#ffda4e" d="M1.5 7h17v8.5h-17Z"/><path fill="#fff9c5" d="M2 7h16v1.5H2Z"/>
+  </symbol>
+  <symbol id="paper" viewBox="0 0 20 20">
+    <path fill="currentColor" d="M2 0h11v2h2v2h2v2h1v14H2Z"/>
+    <path fill="white" d="M4 2h7v5h5v11H4Z"/><path fill="#77b4ff" d="M13 3h1v1h1v1h-2ZM6 5h3v2H6Zm0 4h8v2H6Zm0 4h8v2H6Z"/>
+  </symbol>
+  <symbol id="dice" viewBox="0 0 24 24">
+    <g transform="rotate(-14 12 12)" stroke="currentColor" stroke-width="2.2">
+      <rect x="3" y="3" width="18" height="18" rx="3" fill="#fff"/>
+      <path d="M6.5 8h3m5 0h3m-7 4h3m-7 4h3m5 0h3" stroke-width="3"/>
+    </g>
+  </symbol>
+  <symbol id="hand" viewBox="0 0 17 20">
+    <path fill="currentColor" d="M4 1h4v5h3v1h3v2h2v7h-2v3H5v-2H3v-3H1v-4h3Z"/>
+    <path fill="#fff" d="M5.5 2.5h1v8h1.4v-3h1.6v3H11v-2h1.5V12H14v3h-1.5v2.5h-6V16H5v-3H3v-1.5h1v1h1.5Z"/>
+  </symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="m3 17 5-5 3 3 5-6 5 6"/><path d="M8 8h.1" stroke-width="3"/></symbol>
+  <symbol id="chain" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 8 8-8"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Zm10-10 4 4M13 21h8"/></symbol>
+  <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <svg class="cloud c1"><use href="#cloud"/></svg><svg class="cloud c2"><use href="#cloud"/></svg>
+  <svg class="cloud c3"><use href="#cloud"/></svg><svg class="cloud c4"><use href="#cloud"/></svg>
+  <svg class="flake f1"><use href="#snow"/></svg><svg class="flake f2"><use href="#snow"/></svg>
+  <svg class="flake f3"><use href="#snow"/></svg><svg class="flake f4"><use href="#snow"/></svg>
+  <svg class="flake f5"><use href="#snow"/></svg><svg class="flake f6"><use href="#snow"/></svg>
+</div>
+<main>
+  <header>
+    <div class="hero">
+      <img class="mail" src="./mail.svg" alt="">
+      <h1><img class="title" src="./title.svg" alt="千万别把我拉黑呀！"><span>定型文生成器</span></h1>
+      <img class="ice" src="./ice.svg" alt="">
+      <svg class="s1" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="s2" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="s3" aria-hidden="true"><use href="#star"/></svg>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="panel" aria-label="选择反串剧本">
+      <div class="bar library-bar">
+        <h2><svg class="pixel"><use href="#folder"/></svg>反串剧本<span id="total"></span></h2>
+        <button id="search" class="square" aria-label="搜索剧本" aria-controls="filter" aria-expanded="false"><svg class="icon"><use href="#search-icon"/></svg></button>
+        <div id="filter" hidden>
+          <input type="search" id="query" aria-label="搜索剧本内容" placeholder="搜剧本或关键词…" autocomplete="off">
+          <button id="cancel-search" class="square" aria-label="关闭搜索"><svg class="icon"><use href="#cross"/></svg></button>
+        </div>
+        <button id="picker" aria-controls="menu" aria-expanded="false"><span></span><svg class="icon"><use href="#down"/></svg></button>
+      </div>
+      <div id="menu">
+        <div id="options"></div>
+        <nav aria-label="剧本翻页">
+          <button id="prev" class="square" aria-label="上一页"><svg class="icon"><use href="#arrow"/></svg></button>
+          <span id="page" aria-live="polite"></span>
+          <button id="next" class="square" aria-label="下一页"><svg class="icon"><use href="#arrow"/></svg></button>
+        </nav>
+      </div>
+      <div class="random-wrap"><button class="raised yellow" id="random"><svg class="pixel"><use href="#dice"/></svg>随机反串</button></div>
+    </aside>
+
+    <section class="panel preview" aria-labelledby="preview-title">
+      <div class="bar">
+        <h2 id="preview-title"><svg class="pixel"><use href="#paper"/></svg>文案预览</h2>
+        <div class="tools">
+          <button id="reset" class="quiet" hidden><svg class="icon"><use href="#undo-icon"/></svg>还原</button>
+          <button id="custom" aria-haspopup="dialog"><svg class="icon"><use href="#edit"/></svg>自定义填写</button>
+        </div>
+      </div>
+      <article></article>
+      <div class="meta">
+        <span><svg class="pixel"><use href="#hand"/></svg>点击<span class="blue">蓝色词语</span>即可修改</span>
+        <span id="count"></span>
+      </div>
+      <div class="actions">
+        <button id="link" class="raised" title="复制分享链接" aria-label="复制分享链接"><svg class="icon"><use href="#chain"/></svg><span>分享链接</span></button>
+        <button id="save" class="raised"><svg class="icon"><use href="#picture"/></svg>保存图片</button>
+        <button id="copy" class="raised primary"><svg class="icon"><use href="#copy-icon"/></svg><span>复制文案</span></button>
+      </div>
+    </section>
+  </div>
+  <footer>纯属玩梗，请勿当真<span>·</span><a href="https://github.com/zhiyuan338/dont-block-me" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.3a11 11 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></footer>
+</main>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form>
+    <div class="bar"><h2 id="editor-title"></h2><button type="button" class="square close" aria-label="关闭"><svg class="icon"><use href="#cross"/></svg></button></div>
+    <div class="scroll">
+      <div id="inputs"></div>
+      <div id="ideas">
+        <div>借个梗<button type="button" id="more" class="quiet"><svg class="icon"><use href="#undo-icon"/></svg>换一批</button></div>
+        <div id="suggestions"></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <button type="button" id="restore" class="quiet"></button>
+      <button type="button" class="raised close">取消</button>
+      <button type="submit" class="raised primary">应用修改</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="picture-dialog" aria-labelledby="picture-title">
+  <div class="bar"><h2 id="picture-title">保存图片</h2><button class="square close" aria-label="关闭"><svg class="icon"><use href="#cross"/></svg></button></div>
+  <div class="scroll"><img alt="定型文分享图" id="output"></div>
+  <div class="bottom"><span>也可长按或右键保存</span><a id="download" class="raised primary" download="千万别把我拉黑呀.png">下载 PNG</a></div>
+</dialog>
+<dialog id="manual" aria-labelledby="manual-title">
+  <div class="bar"><h2 id="manual-title">请手动复制</h2><button class="square close" aria-label="关闭"><svg class="icon"><use href="#cross"/></svg></button></div>
+  <textarea readonly aria-label="待复制内容" rows="6"></textarea>
+</dialog>
+<div role="status" id="status"></div>
+</body>
+</html>

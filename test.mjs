@@ -9,8 +9,9 @@ const html = readFileSync(new URL('./docs/index.html', import.meta.url), 'utf8')
 const emoji = /[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/u
 assert.doesNotMatch(html, emoji)
 assert.match(html, /<textarea id="topic"[^>]*placeholder="输入主题"/)
-assert.deepEqual([...html.matchAll(/<script defer src="\.\/(.+?)"/g)].map(m => m[1]),
-  ['text.js', 'presets.js', 'card.js', 'app.js'])
+const scripts = [...html.matchAll(/<script defer src="\.\/(.+?)"/g)].map(m => new URL(m[1], import.meta.url))
+assert.deepEqual(scripts.map(url => url.pathname.split('/').pop()), ['text.js', 'presets.js', 'card.js', 'app.js'])
+assert.ok(scripts.every(url => url.searchParams.has('v') && url.search === scripts[0].search))
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])
 assert.equal(ids.length, new Set(ids).size)
 for (const [, id] of html.matchAll(/<use href="#([^"]+)"/g)) assert.ok(ids.includes(id), id)
